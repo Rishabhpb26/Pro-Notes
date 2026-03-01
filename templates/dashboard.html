@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | ProNotes{% endblock %}
+{% block content %}
+<section class="dashboard-grid">
+    <article class="card">
+        <h2>Add Note</h2>
+        <form method="post" action="{{ url_for('add_note') }}" class="form">
+            <label>Title</label>
+            <input type="text" name="title" required>
+
+            <label>Content</label>
+            <textarea id="noteContentInput" class="note-content-input" name="content" rows="10" maxlength="{{ max_note_length }}" required></textarea>
+            <small class="small-text">Max {{ max_note_length }} characters. <span id="contentCounter">0/{{ max_note_length }}</span></small>
+
+            <button class="btn primary" type="submit">Save Note</button>
+        </form>
+    </article>
+
+    <article class="card">
+        <div class="notes-head">
+            <h2>Your Notes</h2>
+            <form method="get" action="{{ url_for('dashboard') }}">
+                <input id="searchInput" type="text" name="q" value="{{ query }}" placeholder="Search notes...">
+            </form>
+        </div>
+
+        <div id="notesList" class="notes-list">
+            {% if notes %}
+                {% for note in notes %}
+                    <div class="note-item" data-search="{{ (note.title ~ ' ' ~ note.content)|lower }}">
+                        <button class="note-toggle" type="button" aria-expanded="false">
+                            <h3>{{ note.title }}</h3>
+                            <span class="toggle-indicator">+</span>
+                        </button>
+                        <div class="note-body" hidden>
+                            <p>{{ note.content }}</p>
+                            <div class="note-meta">
+                                <small>{{ note.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                                <form method="post" action="{{ url_for('delete_note', note_id=note.id) }}">
+                                    <button class="btn danger" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No notes found.</p>
+            {% endif %}
+        </div>
+    </article>
+</section>
+
+<section class="card">
+    <h3>Danger Zone</h3>
+    <p class="small-text">Delete your account and all notes permanently.</p>
+    <form method="post" action="{{ url_for('delete_account') }}" onsubmit="return confirm('Delete account permanently?');">
+        <button class="btn danger" type="submit">Delete Account</button>
+    </form>
+</section>
+{% endblock %}

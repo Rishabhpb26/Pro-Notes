@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel | ProNotes{% endblock %}
+{% block content %}
+<section class="stats-grid">
+    <article class="card stat-card">
+        <h3>Total Users</h3>
+        <p class="stat-number">{{ total_users }}</p>
+    </article>
+    <article class="card stat-card">
+        <h3>Total Notes</h3>
+        <p class="stat-number">{{ total_notes }}</p>
+    </article>
+    <article class="card stat-card">
+        <h3>Notes Today</h3>
+        <p class="stat-number">{{ notes_today }}</p>
+    </article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="card">
+        <h3>Top Users by Notes</h3>
+        <ul class="clean-list">
+            {% for username, note_count in top_users %}
+                <li>{{ username }} <strong>{{ note_count }}</strong></li>
+            {% else %}
+                <li>No users yet.</li>
+            {% endfor %}
+        </ul>
+    </article>
+    <article class="card">
+        <h3>Recent Signups</h3>
+        <ul class="clean-list">
+            {% for user in recent_users %}
+                <li>{{ user.username }} <small>{{ user.created_at.strftime('%Y-%m-%d') }}</small></li>
+            {% else %}
+                <li>No users yet.</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+{% endblock %}

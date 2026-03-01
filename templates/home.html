@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}ProNotes | Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Your Notes, Organized and Private</h1>
+    <p>Create, search, and manage notes with your own secure account.</p>
+    <div class="hero-actions">
+        <a class="btn primary" href="{{ url_for('signup') }}">Get Started</a>
+        <a class="btn" href="{{ url_for('login') }}">Login</a>
+    </div>
+</section>
+{% endblock %}
